@@ -1,0 +1,37 @@
+<div class="main-container">
+  <div class="dashboard-card">
+
+    <div class="user-header">
+      <h2>Welcome, {{ userName }}</h2>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-section" *ngIf="todos.length">
+      <p>{{ completionPercent }}% Completed</p>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="completionPercent"></div>
+      </div>
+    </div>
+
+    <!-- Add Todo -->
+    <div class="todo-input">
+      <input
+        type="text"
+        placeholder="Add new task"
+        [(ngModel)]="newTodo"
+        (keyup.enter)="addTodo()" />
+      <button (click)="addTodo()">Add</button>
+    </div>
+
+    <!-- Todo List -->
+    <ul class="todo-list">
+      <li *ngFor="let todo of todos" [class.completed]="todo.completed">
+        <span (click)="toggleTodo(todo)">{{ todo.title }}</span>
+        <div class="actions">
+          <button class="edit-btn" (click)="editTodo(todo)">✎</button>
+          <button class="delete-btn" (click)="deleteTodo(todo)">×</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

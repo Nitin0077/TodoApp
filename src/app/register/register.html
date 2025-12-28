@@ -1,0 +1,80 @@
+<div class="contain">
+  <div class="min-container">
+   
+    <div class="reg-box">
+      <h2 class="title">Create an Account</h2>
+
+      <form (ngSubmit)="onRegister()" #registerForm="ngForm" class="reg-form" novalidate>
+        <!-- Name -->
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input
+            class="form-input"
+            type="text"
+            id="name"
+            name="name"
+            [(ngModel)]="name"
+            required
+            #nameCtrl="ngModel"
+          />
+          <span class="error" *ngIf="nameCtrl.invalid && nameCtrl.touched">
+            Name is required
+          </span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            class="form-input"
+            type="email"
+            id="email"
+            name="email"
+            [(ngModel)]="email"
+            required
+            email
+            #emailCtrl="ngModel"
+          />
+          <span class="error" *ngIf="emailCtrl.errors?.['required'] && emailCtrl.touched">
+            Email is required
+          </span>
+          <span class="error" *ngIf="emailCtrl.errors?.['email'] && emailCtrl.touched">
+            Enter a valid email
+          </span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            class="form-input"
+            type="password"
+            id="password"
+            name="password"
+            [(ngModel)]="password"
+            required
+            minlength="6"
+            #passCtrl="ngModel"
+          />
+          <span class="error" *ngIf="passCtrl.errors?.['required'] && passCtrl.touched">
+            Password is required
+          </span>
+          <span class="error" *ngIf="passCtrl.errors?.['minlength'] && passCtrl.touched">
+            Minimum 6 characters
+          </span>
+        </div>
+
+        <button class="reg-btn" [disabled]="registerForm.invalid">Register</button>
+      </form>
+
+      <a class="reg-link" routerLink="/login">Already a User? Login Here</a>
+    </div>
+</div>
+</div>
+
+ <div class="alert alert-success"  *ngIf="showSuccess" role="alert">
+  <strong>Success!</strong> Registration Successfull.
+</div>
+
+ 
+  

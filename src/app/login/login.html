@@ -1,0 +1,51 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2 class="login-title">Welcome Back</h2>
+
+    <form class="login-form" (ngSubmit)="onLogin()" #loginForm="ngForm" novalidate>
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          class="input-field"
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          #emailCtrl="ngModel"
+          placeholder="Enter your email"
+        />
+        <span class="error" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+          Enter a valid email
+        </span>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          class="input-field"
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          minlength="6"
+          #passCtrl="ngModel"
+          placeholder="Enter your password"
+        />
+        <span class="error" *ngIf="passCtrl.errors?.['required'] && passCtrl.touched">
+          Password is required
+        </span>
+        <span class="error" *ngIf="passCtrl.errors?.['minlength'] && passCtrl.touched">
+          Minimum 6 characters
+        </span>
+      </div>
+
+      <button class="sub-btn" [disabled]="loginForm.invalid">Login</button>
+    </form>
+
+    <a class="reg-link" routerLink="/register">New User? Register Here</a>
+  </div>
+</div>

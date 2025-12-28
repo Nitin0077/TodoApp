@@ -1,0 +1,31 @@
+{
+  "users": [
+    {
+      "id": "c502",
+      "name": "Nitin Vishwakarma",
+      "email": "vishwakarmanitin7263@gmail.com",
+      "password": "123456",
+      "success": true
+    },
+    {
+      "id": "d0c7",
+      "name": "Nitin Vishwakarma",
+      "email": "eddy@yopmail.com",
+      "password": "12345678"
+    }
+  ],
+  "todos": [
+    {
+      "id": "05f0",
+      "userId": "c502",
+      "title": "wefdwfw",
+      "completed": false
+    },
+    {
+      "id": "064e",
+      "userId": "c502",
+      "title": "cscs",
+      "completed": true
+    }
+  ]
+}
